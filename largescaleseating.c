@@ -6,13 +6,6 @@
 #define MAX_SIZE 100
 #define INPUT_SIZE 50
 
-/*
- * LARGE-SCALE SEATING ARRANGEMENT ANALYZER
- * Student: Faheem Khan
- * ID: 25EACAD030
- * Concepts: 2D Array and Sparse Matrix
- */
-
 static char *read_line(const char *prompt, char *buffer, size_t size)
 {
     for (;;) {
@@ -46,9 +39,8 @@ static int read_integer(const char *prompt, int minimum, int maximum)
 
     for (;;) {
         char *end;
-        read_line(prompt, line, sizeof line);
 
-        if (feof(stdin))
+        if (read_line(prompt, line, sizeof line) == NULL)
             return -1;
 
         errno = 0;
@@ -72,7 +64,6 @@ static void print_header(void)
     puts("\n+--------------------------------------------------------------+");
     puts("|          LARGE-SCALE SEATING ARRANGEMENT ANALYZER           |");
     puts("|                 2D ARRAY  +  SPARSE MATRIX                  |");
-    puts("|               FAHEEM KHAN  |  25EACAD030                    |");
     puts("+--------------------------------------------------------------+");
 }
 
@@ -134,7 +125,8 @@ static void cancel_reservation(char **seats, int rows, int columns)
 
 static void sparse_matrix_report(char **seats, int rows, int columns)
 {
-    int *reserved_per_row = calloc((size_t)rows, sizeof *reserved_per_row);
+    int *reserved_per_row =
+        calloc((size_t)rows, sizeof *reserved_per_row);
 
     if (reserved_per_row == NULL) {
         puts("Unable to create the seating report.");
@@ -207,7 +199,6 @@ int main(void)
     if (columns < 1)
         return 0;
 
-    /* Dynamically allocate the 2D seating array. */
     char **seats = calloc((size_t)rows, sizeof *seats);
 
     if (seats == NULL) {
