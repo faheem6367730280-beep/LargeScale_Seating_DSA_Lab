@@ -1,169 +1,157 @@
-#  Large-Scale Seating Arrangement Analyzer
+Large-Scale Seating Arrangement Analyzer
+C Language DSA Project — Practical Application of 2D Array and Sparse Matrix
 
-> **C Language DSA Project** — 2D Array aur Sparse Matrix ka practical use
+Student	Details
+Name	Faheem Khan
+Student ID	25EACAD030
+Project	Large-Scale Seating Arrangement Analyzer
+Language	C
+DSA Topics	2D Array, Sparse Matrix
 
-| Student | Details |
-|---|---|
-| **Name** | Faheem Khan |
-| **Student ID** | 25EACAD030 |
-| **Project** | Large-Scale Seating Arrangement Analyzer |
-| **Language** | C |
-| **DSA Topics** | 2D Array, Sparse Matrix |
 
----
+Project Overview
+This program is designed to manage seating arrangements for a cinema, auditorium, or event hall. The user can define the hall size and then view, reserve, or cancel seats. The program also generates a report of all reserved seats.
 
-##  Project ka overview
+Reservations are not saved permanently. Every time the program starts, all seats are initialized as available.
+Project Objectives
+- Store the seating arrangement using a 2D Array.
+- Reserve and cancel seat bookings.
+- Display available and reserved seats on a seating map.
+- Show only reserved seat coordinates in a sparse matrix report.
+- Calculate total seats, available seats, reserved seats, and occupancy percentage.
+DSA Concepts Explained
+1. 2D Array — Seating Map
+A 2D Array is like a table with rows and columns. In this project:
+- Each row represents a row in the hall.
+- Each column represents a seat in that row.
+        Seat1  Seat2  Seat3  Seat4
+Row1      0      1      0      0
+Row2      0      0      0      0
+Row3      1      0      0      0
 
-Yeh program cinema, auditorium ya event hall ki seats manage karne ke liye banaya gaya hai. User hall ka size set karta hai, phir seats dekh, reserve, ya cancel kar sakta hai. Program reserved seats ki report bhi dikhata hai.
+- 0 means the seat is available.
+- 1 means the seat is reserved.
+Since C arrays start from index 0, when the user selects Row 1, Seat 2, the program accesses:
+seats[0][1]
 
-Program band hone par reservations save nahi rehti. Har nayi run mein hall ki seats phir se khaali hoti hain.
+2. Sparse Matrix — Reserved Seat Report
+When most seats are empty and only a few are reserved, it is more efficient to display only the reserved seat locations.
 
-## Project ke goals
-
-- Hall ki rows aur seats ko 2D Array mein rakhna.
-- Seat reservation aur cancellation karna.
-- Available aur reserved seats ko map par dikhana.
-- Sirf reserved seats ki coordinates sparse report mein dikhana.
-- Total seats, available seats aur occupancy percentage nikalna.
-
-##  DSA concepts simple words mein
-
-### 1. 2D Array — Hall ka seat map
-
-2D Array ek table jaisa hota hai: ismein rows aur columns hote hain. Is project mein row hall ki row hai aur column us row ki seat hai.
-
-```text
-        Seat 1  Seat 2  Seat 3  Seat 4
-Row 1      0       1       0       0
-Row 2      0       0       0       0
-Row 3      1       0       0       0
-```
-
-- `0` ka matlab seat available hai.
-- `1` ka matlab seat reserved hai.
-- C array ka index `0` se start hota hai. Isliye user ke Row 1, Seat 2 ko program `seats[0][1]` ke roop mein access karta hai.
-
-### 2. Sparse Matrix — Sirf reserved seats ki list
-
-Jab hall mein khaali seats zyada aur reserved seats kam hon, toh reserved seats ki positions ki list banana useful hota hai. Is report mein har reserved seat ko `(row, seat)` ke roop mein dikhaya jata hai.
-
-```text
+Example:
 (1, 2)
 (3, 1)
-```
 
-Iska matlab Row 1 Seat 2 aur Row 3 Seat 1 reserved hain. Program seat status ke liye 2D Array use karta hai; sparse report grid mein se sirf reserved seats print karti hai.
+This means:
+- Row 1 Seat 2 is reserved.
+- Row 3 Seat 1 is reserved.
+The program uses the 2D Array to store seat status, while the Sparse Matrix report displays only the reserved seat coordinates.
+Program Features
+- Supports 1 to 500 rows and 1 to 500 seats per row.
+- Displays the complete seating arrangement.
+- . represents an available seat.
+- X represents a reserved seat.
+- Reserve any available seat.
+- Cancel any existing reservation.
+- Prevents duplicate reservations and invalid cancellations.
+- Generates a sparse matrix report of reserved seats.
+- Displays reserved and available seat counts for every row.
+- Calculates total seats and occupancy percentage.
+- Rejects invalid menu choices and seat numbers.
+Menu Options
+Option	Function
+1	Display seating arrangement
+2	Reserve a seat
+3	Cancel a reservation
+4	Display sparse matrix report
+5	Exit the program
 
-##  Program ke features
 
-- Hall mein **1 se 500 rows** aur har row mein **1 se 500 seats** set kar sakte hain.
-- Seating map dekh sakte hain: `.` available seat hai aur `X` reserved seat.
-- Available seat reserve kar sakte hain.
-- Reserved seat ki booking cancel kar sakte hain.
-- Pehle se reserved ya khaali seat ko dobara process karne par message milta hai.
-- Sparse report mein reserved seats ki coordinates dekh sakte hain.
-- Har row ke reserved aur available seats ka count dekh sakte hain.
-- Total seats aur occupancy percentage dekh sakte hain.
-- Program invalid menu aur seat numbers ko reject karta hai.
+Program Workflow
+1. The program asks the user to enter the number of rows and seats per row.
+2. A 2D seating array is created based on these values.
+3. Initially, every seat is marked as 0 (available).
+4. The user selects an option from the menu.
+5. Reserving a seat changes its value from 0 to 1.
+6. Canceling a reservation changes its value from 1 to 0.
+7. The program scans the seating array to display the seating map or sparse report.
+8. Before exiting, all dynamically allocated memory is released.
+Report Calculations
+Total Seats = Rows × Seats per Row
 
-##  Menu options
+Available Seats = Total Seats − Reserved Seats
 
-| Option | Kaam |
-|---|---|
-| `1` | Seating arrangement ka map dekhein |
-| `2` | Ek seat reserve karein |
-| `3` | Reservation cancel karein |
-| `4` | Sparse matrix report dekhein |
-| `5` | Program se exit karein |
+Occupancy Percentage =
+(Reserved Seats ÷ Total Seats) × 100
 
-##  Program kaise kaam karta hai?
+Example
+If there are:
+- 3 rows
+- 4 seats per row
+Then:
+Total Seats = 3 × 4 = 12
 
-1. Program user se hall ki rows aur har row ki seats poochta hai.
-2. Dono numbers ke basis par 2D seating array banata hai.
-3. Shuru mein har seat `0`, yaani available hoti hai.
-4. Menu se user apna action choose karta hai.
-5. Reservation par seat value `0` se `1` hoti hai; cancellation par `1` se `0`.
-6. Map ya report dikhane ke liye program rows aur seats ko scan karta hai.
-7. Exit par allocated memory free hoti hai aur program band ho jata hai.
+Reserved Seats = 3
 
-##  Report ki calculations
+Available Seats = 9
 
-```text
-Total seats       = rows × seats per row
-Available seats   = total seats − reserved seats
-Occupancy percent = reserved seats ÷ total seats × 100
-```
+Occupancy = 25%
 
-**Example:** 3 rows × 4 seats = 12 total seats. Agar 3 seats reserved hain, toh 9 available seats aur 25% occupancy hogi.
-
-##  Example run
-
-```text
+Example Run
 Number of rows: 3
 Seats per row: 4
 
 Choose an option (1-5): 2
+
 Enter row number: 1
 Enter seat number: 2
+
 Seat R1-S2 reserved successfully.
-```
 
-Seating map kuch aisa dikhega:
-
-```text
+Seating Map
         1   2   3   4
+
 Row 1   .   X   .   .
+
 Row 2   .   .   .   .
+
 Row 3   .   .   .   .
-```
 
-Sparse report mein reserved seat yoon dikhegi:
-
-```text
+Sparse Matrix Report
 (1, 2)
-```
 
-##  Compile aur run kaise karein?
-
-### GCC ke saath Linux / macOS
-
-Source file ke folder mein terminal kholkar:
-
-```bash
+How to Compile and Run
+Linux / macOS (GCC)
+Open the terminal in the project folder and run:
 gcc seating_analyzer.c -o seating_analyzer
+
 ./seating_analyzer
-```
 
-### Windows par MinGW GCC
-
-```bash
+Windows (MinGW GCC)
 gcc seating_analyzer.c -o seating_analyzer.exe
+
 seating_analyzer.exe
-```
 
-##  Project files
+Project Files
+- seating_analyzer.c — Complete C source code
+- README.md — Project documentation
+- seating_analyzer_infographic.svg — Visual summary of the project
+Time and Space Complexity
+Assume:
+- R = Number of Rows
+- C = Number of Seats per Row
+Operation	Complexity
+Reserve a Seat	O(1)
+Cancel a Seat	O(1)
+Display Seating Map	O(R × C)
+Generate Sparse Report	O(R × C)
+Memory Usage	O(R × C)
 
-- `seating_analyzer.c` — complete C program.
-- `README.md` — project ki yeh guide.
-- `seating_analyzer_infographic.svg` — project ka visual summary.
 
-##  Time aur space
-
-Maan lo `R` rows hain aur har row mein `C` seats hain:
-
-- Ek seat reserve ya cancel karna: **O(1)**.
-- Poora map dikhana: **O(R × C)**.
-- Sparse report banana: **O(R × C)**, kyunki program grid scan karta hai.
-- 2D seat array ki memory: **O(R × C)**.
-
-##  Future improvements
-
-- Reservations ko file mein save karke next run mein load karna.
-- Har booking ke saath customer ka naam ya booking ID rakhna.
-- Seat categories aur alag prices add karna.
-- Date aur show-time ke hisaab se alag seating plans banana.
-
----
-
-**Project prepared by Faheem Khan | 25EACAD030**
-
+Future Improvements
+- Save reservations to a file and load them in future runs.
+- Store customer names or booking IDs with reservations.
+- Add different seat categories and pricing.
+- Support multiple seating plans based on date and show time.
+Project Prepared by:
+Faheem Khan
+Student ID: 25EACAD030
